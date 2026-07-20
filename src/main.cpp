@@ -45,6 +45,16 @@ void  debounce(uint8_t pin, uint16_t delay_ms) {
   }
 }
 
+bool isButtonPressed(uint8_t button_pin) {
+  if(digitalRead(button_pin) == LOW) {
+    debounce(button_pin, DEBOUNCE_DELAY);
+    if(digitalRead(button_pin) == LOW) {
+      return true;
+    }
+  }
+  return false;
+}
+
 void loop(void)
 {
   static uint16_t delay_ms = SHORT_DELAY;
@@ -59,20 +69,15 @@ void loop(void)
   }
 
 
-  if(digitalRead(BUILTIN_BUTTON) == LOW) {
-  debounce(BUILTIN_BUTTON, DEBOUNCE_DELAY);
-    if(digitalRead(BUILTIN_BUTTON) == LOW) {
+  if(isButtonPressed(BUILTIN_BUTTON)) {
       Serial.println("Built-in button pressed. Setting delay to LONG_DELAY.");
       delay_ms = LONG_DELAY;
     }
     
-  }
-  if(digitalRead(EXTERNAL_BUTTON) == LOW) {
-    debounce(EXTERNAL_BUTTON, DEBOUNCE_DELAY);
-    if(digitalRead(EXTERNAL_BUTTON) == LOW) {
+
+  if(isButtonPressed(EXTERNAL_BUTTON)) {
       Serial.println("External button pressed. Setting delay to SHORT_DELAY.");
       delay_ms = SHORT_DELAY;
-    }
-
   }
+
 }
