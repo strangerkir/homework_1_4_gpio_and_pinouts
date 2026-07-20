@@ -34,7 +34,7 @@ void doPhase1(void) {
 
 
 void  debounce(uint8_t pin, uint16_t delay_ms) {
-  uint32_t start_time = millis();
+  unsigned long start_time = millis();
   bool button_state = digitalRead(pin);
   while (millis() - start_time < delay_ms) {
     if(digitalRead(pin) != button_state) {
@@ -57,9 +57,9 @@ bool isButtonPressed(uint8_t button_pin) {
 
 void loop(void)
 {
-  static uint16_t delay_ms = SHORT_DELAY;
+  static unsigned long delay_ms = SHORT_DELAY;
   static bool phase = false;
-  static uint32_t phase_changed_at = millis();
+  static unsigned long phase_changed_at = millis();
 
   if((millis() - phase_changed_at) >= delay_ms) {
     phase = !phase;
