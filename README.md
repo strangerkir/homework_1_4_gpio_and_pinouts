@@ -25,5 +25,4 @@ Adjust pin assignments and button handling in the source code for your hardware.
 ## Limitations
 
 - Debounce logic is simple and blocking.
-- Because each button only enables a particular mode, occasional repeated presses do not materially change behavior.
-- This approach is fine for this project, but it may need refinement for more timing-sensitive or multi-button use cases.
+- If button is pressed for too long (longer than the debounce setting), we have a multiple pressings registered, but since each button only enables a particular mode, occasional repeated presses do not change behavior.
