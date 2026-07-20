@@ -11,6 +11,7 @@
 #define EXTERNAL_BUTTON 17
 #define SHORT_DELAY 500
 #define LONG_DELAY 1500
+#define DEBOUNCE_DELAY 50
 
 void setup(void)
 { 
@@ -32,6 +33,18 @@ void doPhase1(void) {
 }
 
 
+void  debounce(uint8_t pin, uint16_t delay_ms) {
+  uint32_t start_time = millis();
+  bool button_state = digitalRead(pin);
+  while (millis() - start_time < delay_ms) {
+    if(digitalRead(pin) != button_state) {
+      Serial.println("Debouncing button press...");
+      start_time = millis(); // Reset the timer if the button state changes
+      button_state = digitalRead(pin);
+    }
+  }
+}
+
 void loop(void)
 {
   static uint16_t delay_ms = SHORT_DELAY;
@@ -47,11 +60,19 @@ void loop(void)
 
 
   if(digitalRead(BUILTIN_BUTTON) == LOW) {
-    Serial.println("Built-in button pressed. Setting delay to LONG_DELAY.");
-    delay_ms = LONG_DELAY;
+  debounce(BUILTIN_BUTTON, DEBOUNCE_DELAY);
+    if(digitalRead(BUILTIN_BUTTON) == LOW) {
+      Serial.println("Built-in button pressed. Setting delay to LONG_DELAY.");
+      delay_ms = LONG_DELAY;
+    }
+    
   }
   if(digitalRead(EXTERNAL_BUTTON) == LOW) {
-    Serial.println("External button pressed. Setting delay to SHORT_DELAY.");
-    delay_ms = SHORT_DELAY;
+    debounce(EXTERNAL_BUTTON, DEBOUNCE_DELAY);
+    if(digitalRead(EXTERNAL_BUTTON) == LOW) {
+      Serial.println("External button pressed. Setting delay to SHORT_DELAY.");
+      delay_ms = SHORT_DELAY;
+    }
+
   }
 }
