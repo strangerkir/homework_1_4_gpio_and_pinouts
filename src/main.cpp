@@ -1,6 +1,9 @@
 /*
- * Police lights simulation for ESP32 using Arduino framework.
- * Sets two GPIO pins as outputs and alternates them on and off to simulate police lights.
+ * Police lights simulation for ESP32 using the Arduino framework.
+ * Controls two LEDs on GPIO's, and alternates them to simulate police
+ * lights. A built-in button and an external button
+ * switch the blink rate between slow and fast. Simple
+ * debouncing is implemented for both buttons.
  */
 
 #include <Arduino.h>
