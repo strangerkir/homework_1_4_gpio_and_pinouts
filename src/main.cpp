@@ -12,9 +12,9 @@
 #define LED_PIN_2 18
 #define BUILTIN_BUTTON 0
 #define EXTERNAL_BUTTON 17
-#define SHORT_DELAY 500
-#define LONG_DELAY 1500
-#define DEBOUNCE_DELAY 50
+#define SHORT_DELAY 500UL
+#define LONG_DELAY 1500UL
+#define DEBOUNCE_DELAY 50UL
 
 void setup(void)
 { 
@@ -36,7 +36,7 @@ void doPhase1(void) {
 }
 
 
-void  debounce(uint8_t pin, uint16_t delay_ms) {
+void  debounce(uint8_t pin, unsigned long delay_ms) {
   unsigned long start_time = millis();
   bool button_state = digitalRead(pin);
   while (millis() - start_time < delay_ms) {
